@@ -1,6 +1,13 @@
+venv/
 .venv/
 __pycache__/
 *.py[cod]
+*$py.class
 *.log
+logs/*.log
+.env
+.env.*
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/

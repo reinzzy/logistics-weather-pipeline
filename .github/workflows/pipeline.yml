@@ -2,8 +2,10 @@ name: Logistics Weather Pipeline
 
 on:
   schedule:
-    - cron: "0 0 * * *"
-  workflow_dispatch:
+    # Berjalan otomatis setiap 1 jam tepat di menit ke-0 (format UTC)
+    - cron: '0 * * * *'
+  workflow_dispatch: # Agar tetap bisa dijalankan manual lewat tombol di GitHub
+
 
 permissions:
   contents: write
