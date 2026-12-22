@@ -1,0 +1,50 @@
+name: Logistics Weather Pipeline
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  etl-and-predict:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Train bootstrap model if missing
+        run: |
+          if [ ! -f models/delay_model.pkl ]; then
+            python src/train_model.py
+          fi
+
+      - name: Run weather ETL pipeline
+        run: python src/pipeline.py
+
+      - name: Run delay prediction and export JSON
+        run: python src/predict.py
+
+      - name: Commit updated database and dashboard data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/data.json data/logistics_weather.db models/delay_model.pkl models/delay_model_meta.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update weather logs and predictions"
+          git push

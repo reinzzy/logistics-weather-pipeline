@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pantauan Cuaca dan Risiko Logistik | Koridor Jawa Tengah</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-block">
+        <h1>Pantauan Cuaca dan Risiko Logistik</h1>
+        <p class="subtitle">Koridor distribusi Jawa Tengah dan DIY: Semarang, Boyolali, Surakarta, Yogyakarta</p>
+      </div>
+
+      <div class="topbar-actions" role="group" aria-label="Aksi dashboard">
+        <span class="updated-meta" id="header-updated">Memuat waktu pembaruan...</span>
+        <button type="button" class="btn btn-secondary" id="reload-btn">Muat ulang</button>
+        <button type="button" class="btn btn-secondary" id="export-btn" disabled>Unduh JSON</button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          id="theme-toggle"
+          aria-pressed="false"
+        >Tema gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <section
+      id="state-loading"
+      class="state-panel"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <h2>Memuat data observasi</h2>
+      <p>Sedang membaca berkas <code>data.json</code> hasil eksekusi pipeline dan prediksi.</p>
+    </section>
+
+    <section id="state-error" class="state-panel state-error" hidden role="alert">
+      <h2>Gagal memuat data dashboard</h2>
+      <p id="error-message">Berkas <code>dashboard/data.json</code> tidak dapat dibaca.</p>
+      <p class="state-hint">
+        Pastikan pipeline sudah dijalankan (<code>python src/pipeline.py</code>,
+        <code>python src/train_model.py</code>, <code>python src/predict.py</code>)
+        dan halaman dibuka melalui server lokal (<code>python -m http.server 8000</code> di folder <code>dashboard/</code>).
+      </p>
+      <button type="button" class="btn btn-primary" id="retry-btn">Coba muat lagi</button>
+    </section>
+
+    <section id="state-empty" class="state-panel" hidden>
+      <h2>Belum ada observasi cuaca</h2>
+      <p>Berkas <code>data.json</code> tersedia, tetapi belum memuat data kota untuk koridor distribusi.</p>
+      <p class="state-hint">Jalankan <code>python src/pipeline.py</code> lalu <code>python src/predict.py</code> untuk mengisi data.</p>
+    </section>
+
+    <div id="dashboard-content" hidden>
+      <div class="notice-strip" role="note">
+        <strong>Sumber data:</strong>
+        <span id="data-notice-text"></span>
+      </div>
+
+      <section class="overview-band" aria-label="Ringkasan risiko koridor">
+        <article class="focal-panel" id="focal-city-panel">
+          <div class="focal-header">
+            <div>
+              <p class="section-kicker">Titik risiko tertinggi saat ini</p>
+              <h2 id="focal-city-name">-</h2>
+              <p class="muted-line" id="focal-city-corridor">-</p>
+            </div>
+            <div class="status-chip" id="focal-risk-chip">-</div>
+          </div>
+
+          <div class="focal-metrics">
+            <div class="metric-primary">
+              <span class="metric-label">Probabilitas keterlambatan</span>
+              <strong class="metric-value mono" id="focal-prob">-</strong>
+              <span class="metric-caption" id="focal-prediction-label">-</span>
+            </div>
+            <div class="metric-primary">
+              <span class="metric-label">Skor risiko cuaca</span>
+              <strong class="metric-value mono" id="focal-risk-score">-</strong>
+              <span class="metric-caption">Skala 0 sampai 100</span>
+            </div>
+          </div>
+
+          <dl class="focal-details">
+            <div>
+              <dt>Curah hujan</dt>
+              <dd class="mono" id="focal-precip">-</dd>
+            </div>
+            <div>
+              <dt>Kecepatan angin</dt>
+              <dd class="mono" id="focal-wind">-</dd>
+            </div>
+            <div>
+              <dt>Suhu dan kelembapan</dt>
+              <dd class="mono" id="focal-temp-rh">-</dd>
+            </div>
+            <div>
+              <dt>Observasi (WIB)</dt>
+              <dd class="mono" id="focal-time">-</dd>
+            </div>
+          </dl>
+
+          <p class="focal-factor">
+            <strong>Faktor utama:</strong>
+            <span id="focal-factor">-</span>
+          </p>
+        </article>
+
+        <aside class="summary-strip" aria-label="Rekapitulasi rute">
+          <h2>Rekapitulasi koridor</h2>
+          <dl class="summary-list">
+            <div class="summary-row">
+              <dt>Kota terpantau</dt>
+              <dd class="mono" id="summary-total-cities">-</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Berisiko terlambat</dt>
+              <dd class="mono" id="summary-delay-count">-</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Distribusi risiko</dt>
+              <dd class="mono" id="summary-tier-breakdown">-</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Rata-rata skor risiko</dt>
+              <dd class="mono" id="summary-avg-risk">-</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Eksekusi ETL terakhir</dt>
+              <dd class="mono" id="summary-last-run">-</dd>
+            </div>
+          </dl>
+          <p class="threshold-note" id="threshold-note">
+            Ambang skor cuaca: Rendah &lt; 30, Sedang 30 sampai 59.9, Tinggi &ge; 60.
+          </p>
+        </aside>
+      </section>
+
+      <section class="section-block" aria-labelledby="corridor-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="corridor-heading">Skema koridor distribusi</h2>
+            <p class="muted-line">Pilih titik kota untuk memusatkan grafik tren per jam di bawah.</p>
+          </div>
+          <span class="muted-line mono" id="corridor-selected-label">Kota aktif: -</span>
+        </div>
+        <div class="corridor-track" id="corridor-track" role="group" aria-label="Pilih kota pada koridor Jawa Tengah"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="table-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="table-heading">Status rute terkini</h2>
+            <p class="muted-line">Data observasi terakhir per kota beserta hasil klasifikasi model.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group filter-buttons" role="group" aria-label="Filter tingkat risiko">
+            <button type="button" class="filter-btn active" data-risk="all" aria-pressed="true">Semua</button>
+            <button type="button" class="filter-btn" data-risk="Rendah" aria-pressed="false">Rendah</button>
+            <button type="button" class="filter-btn" data-risk="Sedang" aria-pressed="false">Sedang</button>
+            <button type="button" class="filter-btn" data-risk="Tinggi" aria-pressed="false">Tinggi</button>
+          </div>
+
+          <div class="control-inputs">
+            <div class="field-wrap">
+              <label for="search-input">Cari kota atau koridor</label>
+              <input type="search" id="search-input" placeholder="Contoh: Semarang">
+            </div>
+            <div class="field-wrap">
+              <label for="sort-select">Urutkan</label>
+              <select id="sort-select">
+                <option value="delay_desc">Probabilitas keterlambatan tertinggi</option>
+                <option value="risk_desc">Skor risiko tertinggi</option>
+                <option value="precip_desc">Curah hujan tertinggi</option>
+                <option value="wind_desc">Kecepatan angin tertinggi</option>
+                <option value="route_asc">Urutan rute (Pantura ke Selatan)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="table-empty-filter" class="inline-empty" hidden>
+          <p>Tidak ada kota yang sesuai dengan filter atau pencarian saat ini.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filter-btn">Reset filter</button>
+        </div>
+
+        <div class="table-wrap" id="route-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Kota dan koridor</th>
+                <th scope="col">Cuaca</th>
+                <th scope="col" class="num">Hujan (mm/j)</th>
+                <th scope="col" class="num">Angin (km/j)</th>
+                <th scope="col" class="num">Suhu / RH</th>
+                <th scope="col">Skor risiko</th>
+                <th scope="col" class="num">Prob. terlambat</th>
+                <th scope="col">Prediksi</th>
+                <th scope="col">Faktor utama</th>
+                <th scope="col">Observasi (WIB)</th>
+              </tr>
+            </thead>
+            <tbody id="route-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-route-list" id="mobile-route-list" aria-label="Daftar status rute untuk layar sempit"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="trend-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="trend-heading">Bagaimana perubahan cuaca dan risiko per jam?</h2>
+            <p class="muted-line">Riwayat observasi Open-Meteo dari SQLite (maksimal 24 titik per kota).</p>
+          </div>
+          <div class="trend-controls">
+            <div class="field-wrap">
+              <label for="trend-city-select">Kota</label>
+              <select id="trend-city-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-tabs" role="tablist" aria-label="Pilih metrik grafik">
+          <button type="button" role="tab" class="tab-btn active" data-metric="weather_risk_score" aria-selected="true">Skor Risiko</button>
+          <button type="button" role="tab" class="tab-btn" data-metric="precipitation" aria-selected="false">Curah Hujan</button>
+          <button type="button" role="tab" class="tab-btn" data-metric="wind_speed_10m" aria-selected="false">Kecepatan Angin</button>
+          <button type="button" role="tab" class="tab-btn" data-metric="temperature_2m" aria-selected="false">Suhu</button>
+        </div>
+
+        <div class="chart-frame" id="chart-frame">
+          <div class="chart-readout mono" id="chart-readout" aria-live="polite">
+            Pilih atau arahkan kursor ke titik data untuk melihat nilai detail.
+          </div>
+          <div class="chart-svg-wrap" id="chart-svg-wrap"></div>
+        </div>
+      </section>
+
+      <section class="bottom-ledger" aria-label="Evaluasi model dan keandalan pipeline">
+        <article class="section-block ledger-panel">
+          <h2>Evaluasi model klasifikasi</h2>
+          <p class="muted-line" id="model-meta-line">-</p>
+
+          <dl class="metric-grid" id="model-metrics-list"></dl>
+
+          <div class="importance-section">
+            <h3>Bobot fitur (feature importance)</h3>
+            <ul class="importance-list" id="importance-list"></ul>
+          </div>
+        </article>
+
+        <article class="section-block ledger-panel">
+          <h2>Riwayat eksekusi pipeline</h2>
+          <p class="muted-line">Log asli dari tabel <code>pipeline_runs</code> pada SQLite.</p>
+
+          <div id="runs-empty" class="inline-empty" hidden>
+            <p>Belum ada catatan eksekusi ETL tersimpan.</p>
+          </div>
+
+          <div class="runs-wrap" id="runs-wrap">
+            <table class="runs-table">
+              <thead>
+                <tr>
+                  <th scope="col">Waktu selesai (UTC)</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="num">Kota OK/Gagal</th>
+                  <th scope="col" class="num">Baris baru</th>
+                  <th scope="col" class="num">Duplikat dilewati</th>
+                </tr>
+              </thead>
+              <tbody id="runs-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Sumber cuaca: Open-Meteo Forecast API (tanpa API key). Penyimpanan lokal: SQLite <code>data/logistics_weather.db</code>.</p>
+      <p>Repository lokal: <code>logistics-weather-pipeline</code></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
