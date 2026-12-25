@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T22:30:45+00:00",
+  "generated_at": "2026-12-25T02:54:32+00:00",
   "timezone": "Asia/Jakarta",
   "data_source": {
     "weather": "Open-Meteo Forecast API (observasi per jam dan kondisi terkini)",
@@ -16,10 +16,10 @@
     "high_risk_count": 0,
     "medium_risk_count": 0,
     "low_risk_count": 4,
-    "delay_risk_count": 0,
-    "avg_risk_score": 3.0,
-    "max_risk_city": "Boyolali",
-    "latest_observed_at": "2026-12-25T05:30"
+    "delay_risk_count": 1,
+    "avg_risk_score": 4.8,
+    "max_risk_city": "Yogyakarta",
+    "latest_observed_at": "2026-12-25T09:45"
   },
   "cities": [
     {
@@ -28,22 +28,22 @@
       "route_order": 1,
       "latitude": -6.9667,
       "longitude": 110.4167,
-      "observed_at": "2026-12-25T05:30",
-      "temperature_2m": 25.9,
-      "relative_humidity_2m": 95.0,
-      "precipitation": 0.0,
-      "rain": 0.0,
-      "wind_speed_10m": 1.7,
-      "weather_code": 3,
-      "weather_label": "Mendung",
-      "weather_risk_score": 1.3,
+      "observed_at": "2026-12-25T09:45",
+      "temperature_2m": 29.3,
+      "relative_humidity_2m": 77.0,
+      "precipitation": 0.03,
+      "rain": 0.03,
+      "wind_speed_10m": 3.1,
+      "weather_code": 51,
+      "weather_label": "Gerimis ringan",
+      "weather_risk_score": 2.5,
       "risk_level": "Rendah",
-      "hour_of_day": 5,
-      "is_peak_hour": false,
-      "delay_probability": 0.1996,
-      "delay_probability_pct": 20.0,
+      "hour_of_day": 9,
+      "is_peak_hour": true,
+      "delay_probability": 0.1853,
+      "delay_probability_pct": 18.5,
       "prediction_label": "Tepat Waktu",
-      "primary_factor": "Cuaca stabil dan di luar jam sibuk"
+      "primary_factor": "Gerimis (0.03 mm/j), Jam sibuk koridor"
     },
     {
       "city": "Boyolali",
@@ -51,22 +51,22 @@
       "route_order": 2,
       "latitude": -7.5333,
       "longitude": 110.6,
-      "observed_at": "2026-12-25T05:30",
-      "temperature_2m": 22.3,
-      "relative_humidity_2m": 96.0,
-      "precipitation": 0.0,
+      "observed_at": "2026-12-25T09:45",
+      "temperature_2m": 26.6,
+      "relative_humidity_2m": 82.0,
+      "precipitation": 0.03,
       "rain": 0.0,
-      "wind_speed_10m": 7.4,
-      "weather_code": 3,
-      "weather_label": "Mendung",
-      "weather_risk_score": 5.8,
+      "wind_speed_10m": 8.7,
+      "weather_code": 51,
+      "weather_label": "Gerimis ringan",
+      "weather_risk_score": 6.9,
       "risk_level": "Rendah",
-      "hour_of_day": 5,
-      "is_peak_hour": false,
-      "delay_probability": 0.2651,
-      "delay_probability_pct": 26.5,
+      "hour_of_day": 9,
+      "is_peak_hour": true,
+      "delay_probability": 0.4757,
+      "delay_probability_pct": 47.6,
       "prediction_label": "Tepat Waktu",
-      "primary_factor": "Cuaca stabil dan di luar jam sibuk"
+      "primary_factor": "Gerimis (0.03 mm/j), Jam sibuk koridor"
     },
     {
       "city": "Surakarta",
@@ -74,22 +74,22 @@
       "route_order": 3,
       "latitude": -7.5755,
       "longitude": 110.8243,
-      "observed_at": "2026-12-25T05:30",
-      "temperature_2m": 24.8,
-      "relative_humidity_2m": 94.0,
+      "observed_at": "2026-12-25T09:45",
+      "temperature_2m": 30.1,
+      "relative_humidity_2m": 69.0,
       "precipitation": 0.0,
       "rain": 0.0,
-      "wind_speed_10m": 0.9,
+      "wind_speed_10m": 4.8,
       "weather_code": 3,
       "weather_label": "Mendung",
-      "weather_risk_score": 0.7,
+      "weather_risk_score": 3.7,
       "risk_level": "Rendah",
-      "hour_of_day": 5,
-      "is_peak_hour": false,
-      "delay_probability": 0.1628,
-      "delay_probability_pct": 16.3,
+      "hour_of_day": 9,
+      "is_peak_hour": true,
+      "delay_probability": 0.2643,
+      "delay_probability_pct": 26.4,
       "prediction_label": "Tepat Waktu",
-      "primary_factor": "Cuaca stabil dan di luar jam sibuk"
+      "primary_factor": "Jam sibuk koridor"
     },
     {
       "city": "Yogyakarta",
@@ -97,81 +97,26 @@
       "route_order": 4,
       "latitude": -7.7956,
       "longitude": 110.3695,
-      "observed_at": "2026-12-25T05:30",
-      "temperature_2m": 24.3,
-      "relative_humidity_2m": 88.0,
+      "observed_at": "2026-12-25T09:45",
+      "temperature_2m": 30.0,
+      "relative_humidity_2m": 71.0,
       "precipitation": 0.0,
       "rain": 0.0,
-      "wind_speed_10m": 5.1,
-      "weather_code": 3,
-      "weather_label": "Mendung",
-      "weather_risk_score": 4.0,
+      "wind_speed_10m": 7.6,
+      "weather_code": 2,
+      "weather_label": "Berawan sebagian",
+      "weather_risk_score": 5.9,
       "risk_level": "Rendah",
-      "hour_of_day": 5,
-      "is_peak_hour": false,
-      "delay_probability": 0.2041,
-      "delay_probability_pct": 20.4,
-      "prediction_label": "Tepat Waktu",
-      "primary_factor": "Cuaca stabil dan di luar jam sibuk"
+      "hour_of_day": 9,
+      "is_peak_hour": true,
+      "delay_probability": 0.5025,
+      "delay_probability_pct": 50.2,
+      "prediction_label": "Berisiko Terlambat",
+      "primary_factor": "Jam sibuk koridor"
     }
   ],
   "history": {
     "Boyolali": [
-      {
-        "observed_at": "2026-12-24T09:00",
-        "temperature_2m": 27.0,
-        "relative_humidity_2m": 80.0,
-        "precipitation": 0.5,
-        "wind_speed_10m": 5.6,
-        "weather_code": 53,
-        "weather_label": "Gerimis sedang",
-        "weather_risk_score": 6.5,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T09:15",
-        "temperature_2m": 27.3,
-        "relative_humidity_2m": 79.0,
-        "precipitation": 0.03,
-        "wind_speed_10m": 5.6,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 4.5,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T10:00",
-        "temperature_2m": 28.5,
-        "relative_humidity_2m": 72.0,
-        "precipitation": 0.2,
-        "wind_speed_10m": 9.3,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 8.1,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T11:00",
-        "temperature_2m": 29.1,
-        "relative_humidity_2m": 70.0,
-        "precipitation": 0.5,
-        "wind_speed_10m": 9.5,
-        "weather_code": 53,
-        "weather_label": "Gerimis sedang",
-        "weather_risk_score": 9.6,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T12:00",
-        "temperature_2m": 28.5,
-        "relative_humidity_2m": 76.0,
-        "precipitation": 0.8,
-        "wind_speed_10m": 4.4,
-        "weather_code": 53,
-        "weather_label": "Gerimis sedang",
-        "weather_risk_score": 6.9,
-        "risk_level": "Rendah"
-      },
       {
         "observed_at": "2026-12-24T13:00",
         "temperature_2m": 27.9,
@@ -380,64 +325,64 @@
         "weather_label": "Mendung",
         "weather_risk_score": 5.8,
         "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T06:00",
+        "temperature_2m": 23.4,
+        "relative_humidity_2m": 95.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 4.5,
+        "weather_code": 3,
+        "weather_label": "Mendung",
+        "weather_risk_score": 3.5,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T07:00",
+        "temperature_2m": 23.9,
+        "relative_humidity_2m": 95.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 5.2,
+        "weather_code": 3,
+        "weather_label": "Mendung",
+        "weather_risk_score": 4.0,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T08:00",
+        "temperature_2m": 25.0,
+        "relative_humidity_2m": 89.0,
+        "precipitation": 0.2,
+        "wind_speed_10m": 4.8,
+        "weather_code": 51,
+        "weather_label": "Gerimis ringan",
+        "weather_risk_score": 4.6,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T09:00",
+        "temperature_2m": 26.2,
+        "relative_humidity_2m": 86.0,
+        "precipitation": 0.3,
+        "wind_speed_10m": 5.1,
+        "weather_code": 51,
+        "weather_label": "Gerimis ringan",
+        "weather_risk_score": 5.3,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T09:45",
+        "temperature_2m": 26.6,
+        "relative_humidity_2m": 82.0,
+        "precipitation": 0.03,
+        "wind_speed_10m": 8.7,
+        "weather_code": 51,
+        "weather_label": "Gerimis ringan",
+        "weather_risk_score": 6.9,
+        "risk_level": "Rendah"
       }
     ],
     "Semarang": [
-      {
-        "observed_at": "2026-12-24T09:00",
-        "temperature_2m": 29.1,
-        "relative_humidity_2m": 78.0,
-        "precipitation": 0.0,
-        "wind_speed_10m": 2.5,
-        "weather_code": 3,
-        "weather_label": "Mendung",
-        "weather_risk_score": 1.9,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T09:15",
-        "temperature_2m": 29.3,
-        "relative_humidity_2m": 77.0,
-        "precipitation": 0.0,
-        "wind_speed_10m": 2.3,
-        "weather_code": 3,
-        "weather_label": "Mendung",
-        "weather_risk_score": 1.8,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T10:00",
-        "temperature_2m": 31.0,
-        "relative_humidity_2m": 70.0,
-        "precipitation": 0.0,
-        "wind_speed_10m": 4.7,
-        "weather_code": 2,
-        "weather_label": "Berawan sebagian",
-        "weather_risk_score": 3.7,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T11:00",
-        "temperature_2m": 30.4,
-        "relative_humidity_2m": 77.0,
-        "precipitation": 0.2,
-        "wind_speed_10m": 6.8,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 6.2,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T12:00",
-        "temperature_2m": 30.1,
-        "relative_humidity_2m": 78.0,
-        "precipitation": 0.6,
-        "wind_speed_10m": 8.0,
-        "weather_code": 53,
-        "weather_label": "Gerimis sedang",
-        "weather_risk_score": 8.8,
-        "risk_level": "Rendah"
-      },
       {
         "observed_at": "2026-12-24T13:00",
         "temperature_2m": 30.6,
@@ -646,64 +591,64 @@
         "weather_label": "Mendung",
         "weather_risk_score": 1.3,
         "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T06:00",
+        "temperature_2m": 26.0,
+        "relative_humidity_2m": 89.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 4.6,
+        "weather_code": 3,
+        "weather_label": "Mendung",
+        "weather_risk_score": 3.6,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T07:00",
+        "temperature_2m": 27.2,
+        "relative_humidity_2m": 85.0,
+        "precipitation": 0.2,
+        "wind_speed_10m": 2.3,
+        "weather_code": 51,
+        "weather_label": "Gerimis ringan",
+        "weather_risk_score": 2.7,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T08:00",
+        "temperature_2m": 28.4,
+        "relative_humidity_2m": 82.0,
+        "precipitation": 0.1,
+        "wind_speed_10m": 4.1,
+        "weather_code": 51,
+        "weather_label": "Gerimis ringan",
+        "weather_risk_score": 3.6,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T09:00",
+        "temperature_2m": 28.8,
+        "relative_humidity_2m": 79.0,
+        "precipitation": 0.5,
+        "wind_speed_10m": 6.0,
+        "weather_code": 53,
+        "weather_label": "Gerimis sedang",
+        "weather_risk_score": 6.8,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T09:45",
+        "temperature_2m": 29.3,
+        "relative_humidity_2m": 77.0,
+        "precipitation": 0.03,
+        "wind_speed_10m": 3.1,
+        "weather_code": 51,
+        "weather_label": "Gerimis ringan",
+        "weather_risk_score": 2.5,
+        "risk_level": "Rendah"
       }
     ],
     "Surakarta": [
-      {
-        "observed_at": "2026-12-24T09:00",
-        "temperature_2m": 29.4,
-        "relative_humidity_2m": 71.0,
-        "precipitation": 0.0,
-        "wind_speed_10m": 12.1,
-        "weather_code": 2,
-        "weather_label": "Berawan sebagian",
-        "weather_risk_score": 9.4,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T09:15",
-        "temperature_2m": 29.8,
-        "relative_humidity_2m": 70.0,
-        "precipitation": 0.03,
-        "wind_speed_10m": 11.8,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 9.3,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T10:00",
-        "temperature_2m": 30.9,
-        "relative_humidity_2m": 67.0,
-        "precipitation": 0.0,
-        "wind_speed_10m": 11.0,
-        "weather_code": 0,
-        "weather_label": "Cerah",
-        "weather_risk_score": 8.6,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T11:00",
-        "temperature_2m": 31.9,
-        "relative_humidity_2m": 63.0,
-        "precipitation": 0.0,
-        "wind_speed_10m": 9.5,
-        "weather_code": 1,
-        "weather_label": "Sebagian cerah",
-        "weather_risk_score": 7.4,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T12:00",
-        "temperature_2m": 32.6,
-        "relative_humidity_2m": 60.0,
-        "precipitation": 0.1,
-        "wind_speed_10m": 9.0,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 7.4,
-        "risk_level": "Rendah"
-      },
       {
         "observed_at": "2026-12-24T13:00",
         "temperature_2m": 32.3,
@@ -912,64 +857,64 @@
         "weather_label": "Mendung",
         "weather_risk_score": 0.7,
         "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T06:00",
+        "temperature_2m": 25.3,
+        "relative_humidity_2m": 93.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 4.2,
+        "weather_code": 3,
+        "weather_label": "Mendung",
+        "weather_risk_score": 3.3,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T07:00",
+        "temperature_2m": 26.4,
+        "relative_humidity_2m": 89.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 2.2,
+        "weather_code": 3,
+        "weather_label": "Mendung",
+        "weather_risk_score": 1.7,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T08:00",
+        "temperature_2m": 27.9,
+        "relative_humidity_2m": 82.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 4.3,
+        "weather_code": 2,
+        "weather_label": "Berawan sebagian",
+        "weather_risk_score": 3.3,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T09:00",
+        "temperature_2m": 29.2,
+        "relative_humidity_2m": 73.0,
+        "precipitation": 0.1,
+        "wind_speed_10m": 5.3,
+        "weather_code": 51,
+        "weather_label": "Gerimis ringan",
+        "weather_risk_score": 4.6,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T09:45",
+        "temperature_2m": 30.1,
+        "relative_humidity_2m": 69.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 4.8,
+        "weather_code": 3,
+        "weather_label": "Mendung",
+        "weather_risk_score": 3.7,
+        "risk_level": "Rendah"
       }
     ],
     "Yogyakarta": [
-      {
-        "observed_at": "2026-12-24T09:00",
-        "temperature_2m": 28.3,
-        "relative_humidity_2m": 77.0,
-        "precipitation": 0.1,
-        "wind_speed_10m": 5.5,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 4.7,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T09:15",
-        "temperature_2m": 28.7,
-        "relative_humidity_2m": 75.0,
-        "precipitation": 0.03,
-        "wind_speed_10m": 5.5,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 4.4,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T10:00",
-        "temperature_2m": 30.0,
-        "relative_humidity_2m": 70.0,
-        "precipitation": 0.1,
-        "wind_speed_10m": 7.6,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 6.3,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T11:00",
-        "temperature_2m": 30.7,
-        "relative_humidity_2m": 67.0,
-        "precipitation": 0.1,
-        "wind_speed_10m": 8.7,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 7.2,
-        "risk_level": "Rendah"
-      },
-      {
-        "observed_at": "2026-12-24T12:00",
-        "temperature_2m": 31.1,
-        "relative_humidity_2m": 66.0,
-        "precipitation": 0.1,
-        "wind_speed_10m": 10.6,
-        "weather_code": 51,
-        "weather_label": "Gerimis ringan",
-        "weather_risk_score": 8.7,
-        "risk_level": "Rendah"
-      },
       {
         "observed_at": "2026-12-24T13:00",
         "temperature_2m": 31.1,
@@ -1178,6 +1123,61 @@
         "weather_label": "Mendung",
         "weather_risk_score": 4.0,
         "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T06:00",
+        "temperature_2m": 24.6,
+        "relative_humidity_2m": 88.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 6.6,
+        "weather_code": 3,
+        "weather_label": "Mendung",
+        "weather_risk_score": 5.1,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T07:00",
+        "temperature_2m": 26.4,
+        "relative_humidity_2m": 82.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 4.6,
+        "weather_code": 3,
+        "weather_label": "Mendung",
+        "weather_risk_score": 3.6,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T08:00",
+        "temperature_2m": 27.7,
+        "relative_humidity_2m": 76.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 6.0,
+        "weather_code": 3,
+        "weather_label": "Mendung",
+        "weather_risk_score": 4.7,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T09:00",
+        "temperature_2m": 29.2,
+        "relative_humidity_2m": 73.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 7.0,
+        "weather_code": 2,
+        "weather_label": "Berawan sebagian",
+        "weather_risk_score": 5.4,
+        "risk_level": "Rendah"
+      },
+      {
+        "observed_at": "2026-12-25T09:45",
+        "temperature_2m": 30.0,
+        "relative_humidity_2m": 71.0,
+        "precipitation": 0.0,
+        "wind_speed_10m": 7.6,
+        "weather_code": 2,
+        "weather_label": "Berawan sebagian",
+        "weather_risk_score": 5.9,
+        "risk_level": "Rendah"
       }
     ]
   },
@@ -1228,6 +1228,20 @@
     }
   },
   "pipeline_runs": [
+    {
+      "id": 18,
+      "started_at": "2026-12-25T02:54:30+00:00",
+      "finished_at": "2026-12-25T02:54:30+00:00",
+      "status": "success",
+      "cities_succeeded": 4,
+      "cities_failed": 0,
+      "rows_extracted": 140,
+      "rows_transformed": 140,
+      "rows_inserted": 20,
+      "rows_skipped": 120,
+      "failed_cities": [],
+      "error_summary": ""
+    },
     {
       "id": 17,
       "started_at": "2026-12-24T22:30:44+00:00",
@@ -1323,20 +1337,6 @@
       "rows_transformed": 164,
       "rows_inserted": 32,
       "rows_skipped": 132,
-      "failed_cities": [],
-      "error_summary": ""
-    },
-    {
-      "id": 10,
-      "started_at": "2026-12-23T01:58:00+00:00",
-      "finished_at": "2026-12-23T01:58:01+00:00",
-      "status": "success",
-      "cities_succeeded": 4,
-      "cities_failed": 0,
-      "rows_extracted": 136,
-      "rows_transformed": 136,
-      "rows_inserted": 20,
-      "rows_skipped": 116,
       "failed_cities": [],
       "error_summary": ""
     }
